@@ -18,7 +18,6 @@ import {
   Eye,
   CheckCircle,
   PaperPlaneTilt,
-  IdentificationCard,
   TrendUp,
   Coins,
   Buildings,
@@ -32,6 +31,7 @@ import {
   GearSix,
 } from "@phosphor-icons/react";
 import { CivicNoticeBar } from "@/components/civic-notice-bar";
+import { LivingRiceHero } from "@/components/living-rice-hero";
 import { Counter } from "@/components/ui/counter";
 import { motion } from "motion/react";
 import { OverlappingStack, SAMPLE_STACK_CARDS } from "@/components/ui/overlapping-stack";
@@ -126,157 +126,8 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col w-full overflow-hidden bg-[#f8fafc]">
-      {/* 1. HERO SECTION: Modern Civic Split-Screen (Anti-gloomy, crisp, luminous) */}
-      <section className="relative pt-6 pb-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-sky-50/50 via-white to-slate-50 border-b border-slate-200/80 overflow-hidden">
-        {/* Subtle geometric civic backdrop glow */}
-        <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-sky-400/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-10 w-[500px] h-[500px] bg-amber-300/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            
-            {/* Left Column: Prestigious Civic Identity & Typography */}
-            <div className="lg:col-span-7 space-y-6">
-              {/* Bold Headline with High Contrast */}
-              <div className="space-y-3">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-[1.1]">
-                  Pelayanan Cepat, <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-700 via-blue-700 to-indigo-800">
-                    Desa Seribu Mesin.
-                  </span>
-                </h1>
-                <p className="text-lg sm:text-xl font-medium text-slate-700 font-serif italic">
-                  &ldquo;Gemah Ripah Loh Jinawi · Sentra Kerajinan Tas Nasional&rdquo;
-                </p>
-              </div>
-
-              {/* Punchy Subtext */}
-              <p className="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
-                Portal resmi Pemerintah Desa Kadugenep, Kecamatan Petir, Kabupaten Serang. Mengintegrasikan kemudahan layanan administrasi mandiri warga, transparansi APBDes, serta geliat ratusan pengrajin tas konveksi lokal.
-              </p>
-
-              {/* Quick Action Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/layanan"
-                  className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-500 hover:to-blue-600 text-white font-bold text-sm shadow-md hover:shadow-xl transition-all active:scale-[0.98] flex items-center gap-2"
-                >
-                  <FileText size={18} weight="bold" />
-                  <span>Pelayanan Surat Mandiri</span>
-                </Link>
-
-                <a
-                  href="#potensi"
-                  className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-sm shadow-sm transition-all active:scale-[0.98] flex items-center gap-2 group"
-                >
-                  <span>Potensi Sentra Mesin</span>
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform text-sky-600" />
-                </a>
-              </div>
-
-              {/* Quick Services Pill Shortcuts */}
-              <div className="pt-4 border-t border-slate-200/80">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">
-                  Layanan Cepat Terpopuler:
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <Link
-                    href="/layanan"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-sky-400 hover:text-sky-700 hover:bg-sky-50/50 shadow-2xs transition-colors"
-                  >
-                    <Tote size={14} className="text-sky-600" />
-                    <span>Surat Keterangan Usaha (SKU)</span>
-                  </Link>
-                  <Link
-                    href="/layanan"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-sky-400 hover:text-sky-700 hover:bg-sky-50/50 shadow-2xs transition-colors"
-                  >
-                    <IdentificationCard size={14} className="text-blue-600" />
-                    <span>Pengantar SKCK</span>
-                  </Link>
-                  <a
-                    href="#apbdes"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-sky-400 hover:text-sky-700 hover:bg-sky-50/50 shadow-2xs transition-colors"
-                  >
-                    <ShieldCheck size={14} className="text-emerald-600" />
-                    <span>Cek APBDes 2026</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Operating Status Pill */}
-              <div className="flex items-center gap-3 text-xs text-slate-500 pt-1">
-                <span className="inline-flex items-center gap-1.5 font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  Kantor Buka
-                </span>
-                <span>08:00 - 16:00 WIB</span>
-                <span>•</span>
-                <span className="truncate">Jl. Raya Petir - Serang Km. 3</span>
-              </div>
-            </div>
-
-            {/* Right Column: Radiant Photographic Showcase with Interactive Highlights */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/5] rounded-3xl overflow-hidden border-2 border-white shadow-2xl bg-white">
-                <Image
-                  src="/images/hero-kadugenep.jpg"
-                  alt="Panorama Asri Persawahan Desa Kadugenep"
-                  fill
-                  priority
-                  className="object-cover object-center"
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                />
-                
-                {/* Natural subtle bottom shadow for text legibility */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-
-                {/* Overlaid Bottom Title */}
-                <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
-                  <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-500 text-slate-950 shadow">
-                    Potensi Alam & Industri
-                  </span>
-                  <h3 className="text-lg sm:text-xl font-bold text-white drop-shadow">
-                    Lanskap Kadugenep, Petir Serang
-                  </h3>
-                  <p className="text-xs text-slate-200 drop-shadow">
-                    Kombinasi 120 ha sawah irigasi asri dan sentra 340+ bengkel konveksi mandiri.
-                  </p>
-                </div>
-              </div>
-
-              {/* Floating Highlight Widget 1: Sentra Tas */}
-              <div className="absolute -top-4 -left-4 sm:-left-6 p-3 sm:p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-xl max-w-xs animate-fadeIn">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-                    <Tote size={22} weight="duotone" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sentra Konveksi</p>
-                    <p className="text-sm font-black text-slate-900 leading-tight">340+ Unit Mesin</p>
-                    <p className="text-[11px] text-sky-700 font-semibold">Aktif Memproduksi Tas</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating Highlight Widget 2: Balai Pelayanan */}
-              <div className="hidden sm:block absolute -bottom-5 -right-4 p-3.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-xl max-w-xs">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                    <CheckCircle size={22} weight="duotone" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Administrasi Desa</p>
-                    <p className="text-sm font-black text-slate-900 leading-tight">Layanan Mandiri</p>
-                    <p className="text-[11px] text-emerald-700 font-semibold">Resi Surat Digital Cepat</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
+      {/* 1. HERO SECTION: Full-bleed living rice-field showcase */}
+      <LivingRiceHero />
 
       {/* 2. MAKLUMAT RESMI & CIVIC BROADCAST BAR (Professional Institutional Ribbon) */}
       <CivicNoticeBar />
