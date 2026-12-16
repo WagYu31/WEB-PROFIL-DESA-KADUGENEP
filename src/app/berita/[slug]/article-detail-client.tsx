@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -38,7 +38,7 @@ export default function ArticleDetailClient({
   slug,
   initialArticle,
 }: ArticleDetailClientProps) {
-  const { articles, isLoaded } = useVillageStore();
+  const { articles, isLoaded, incrementArticleViews } = useVillageStore();
 
   const allArticles: Article[] =
     articles && articles.length > 0 ? articles : INITIAL_ARTICLES;
@@ -54,6 +54,33 @@ export default function ArticleDetailClient({
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [liveViews, setLiveViews] = useState<{ id: string; views: number } | null>(null);
+
+  const articleId = article?.id;
+
+  useEffect(() => {
+    if (!articleId) return;
+    const key = `kadugenep_viewed_${articleId}`;
+    try {
+      // Mark before fetching so Strict Mode double-mount only counts once per session.
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {
+      // Ignore blocked storage and still record the view.
+    }
+
+    incrementArticleViews(articleId).then((views) => {
+      if (views !== null) {
+        setLiveViews({ id: articleId, views });
+      } else {
+        try {
+          sessionStorage.removeItem(key);
+        } catch {
+          // Ignore blocked storage.
+        }
+      }
+    });
+  }, [articleId, incrementArticleViews]);
 
   if (!article) {
     if (!isLoaded) {
@@ -91,6 +118,10 @@ export default function ArticleDetailClient({
   };
 
   const shareUrl = getPublicShareUrl();
+  const displayViews =
+    liveViews && liveViews.id === article.id
+      ? Math.max(article.views, liveViews.views)
+      : article.views;
 
   const handleCopy = async () => {
     try {
@@ -125,7 +156,7 @@ export default function ArticleDetailClient({
           </div>
           <div className="flex items-center gap-1.5 text-xs text-slate-500">
             <Eye size={14} />
-            <span>{article.views} pembaca</span>
+            <span>{displayViews} pembaca</span>
           </div>
           {hasVideo && (
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">

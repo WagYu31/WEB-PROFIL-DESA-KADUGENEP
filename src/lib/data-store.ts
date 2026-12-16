@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { type Article, INITIAL_ARTICLES, findArticleBySlug } from "./articles";
 
 export { type Article, INITIAL_ARTICLES, findArticleBySlug };
@@ -663,6 +663,22 @@ export function useVillageStore() {
     return await syncToCloud("delete_article", { id });
   };
 
+  const incrementArticleViews = useCallback(async (id: string) => {
+    const res = await syncToCloud("increment_views", { id });
+    if (!res?.success || typeof res.views !== "number") return null;
+
+    const nextViews: number = res.views;
+    const bump = (list: Article[]) =>
+      list.map((a) => (a.id === id ? { ...a, views: Math.max(a.views, nextViews) } : a));
+
+    const current = getStoredData<Article[]>(STORAGE_KEYS.ARTICLES, []);
+    if (current.some((a) => a.id === id)) {
+      setStoredData(STORAGE_KEYS.ARTICLES, bump(current));
+    }
+    setArticlesState(bump);
+    return nextViews;
+  }, []);
+
   const saveArticles = (newArticles: Article[]) => {
     setArticlesState(newArticles);
     setStoredData(STORAGE_KEYS.ARTICLES, newArticles);
@@ -747,6 +763,7 @@ export function useVillageStore() {
     addArticle,
     updateArticle,
     deleteArticle,
+    incrementArticleViews,
     saveApbdes,
     saveAgenda,
     saveServiceRequests,

@@ -118,6 +118,13 @@ export async function POST(req: NextRequest) {
     switch (action) {
       case "save_article": {
         const art = payload;
+        const { data: existing, error: fetchErr } = await supabaseAdmin
+          .from("articles")
+          .select("views")
+          .eq("id", art.id)
+          .maybeSingle();
+        if (fetchErr) throw fetchErr;
+
         const { error } = await supabaseAdmin.from("articles").upsert(
           {
             id: art.id,
@@ -129,7 +136,7 @@ export async function POST(req: NextRequest) {
             author: art.author,
             date: art.date,
             image: art.image,
-            views: art.views || 1,
+            views: existing ? Number(existing.views) || 1 : Number(art.views) || 1,
             featured: Boolean(art.featured),
             video_url: art.videoUrl || null,
             video_title: art.videoTitle || null,
@@ -140,6 +147,33 @@ export async function POST(req: NextRequest) {
 
         if (error) throw error;
         return NextResponse.json({ success: true, message: "Artikel tersimpan di Supabase" });
+      }
+
+      case "increment_views": {
+        const id = typeof payload?.id === "string" ? payload.id.trim() : "";
+        if (!id) {
+          return NextResponse.json({ success: false, error: "ID artikel wajib diisi" }, { status: 400 });
+        }
+
+        // shortcut: non-atomic read-then-update can drop a count under concurrent reads, move to a Supabase RPC when traffic grows
+        const { data: row, error: fetchErr } = await supabaseAdmin
+          .from("articles")
+          .select("views")
+          .eq("id", id)
+          .maybeSingle();
+        if (fetchErr) throw fetchErr;
+        if (!row) {
+          return NextResponse.json({ success: false, error: "Artikel tidak ditemukan" }, { status: 404 });
+        }
+
+        const nextViews = (Number(row.views) || 1) + 1;
+        const { error: updateErr } = await supabaseAdmin
+          .from("articles")
+          .update({ views: nextViews })
+          .eq("id", id);
+        if (updateErr) throw updateErr;
+
+        return NextResponse.json({ success: true, views: nextViews });
       }
 
       case "delete_article": {
