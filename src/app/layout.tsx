@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { DesaAiWidget } from "@/components/desa-ai/desa-ai-widget";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -73,6 +74,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-grow pt-16 md:pt-20">{children}</main>
         <Footer />
+        <DesaAiWidget />
       </body>
     </html>
   );
