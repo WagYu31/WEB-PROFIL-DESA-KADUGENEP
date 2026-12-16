@@ -77,7 +77,7 @@ export default function ApbdesPage() {
   const waHref = `https://wa.me/62${profile.whatsapp.replace(/[^0-9]/g, "").replace(/^62/, "").replace(/^0/, "")}?text=Halo%20Pengurus%20Desa%20Kadugenep,%20saya%20ingin%20menanyakan%20informasi%20APBDes%202026`;
 
   return (
-    <div className="bg-[#f5f5f7] text-[#0b0f19]">
+    <div className="bg-gradient-to-b from-[#edf2f1] to-[#f5f2eb] text-[#081b2e]">
       <PageIntro
         eyebrow="Transparansi Publik"
         title="APBDes Tahun Anggaran 2026."
@@ -96,7 +96,7 @@ export default function ApbdesPage() {
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 md:py-16 space-y-10">
         {/* Executive 3-KPI strip */}
-        <RevealBlock className="grid grid-cols-1 md:grid-cols-3 rounded-[2rem] bg-[#0b0f19] text-white divide-y md:divide-y-0 md:divide-x divide-white/10 overflow-hidden shadow-[0_28px_60px_-32px_rgba(11,15,25,0.45)]">
+        <RevealBlock className="grid grid-cols-1 md:grid-cols-3 rounded-[2rem] bg-gradient-to-br from-[#071c2c] via-[#0a2738] to-[#082c2a] text-white divide-y md:divide-y-0 md:divide-x divide-white/10 overflow-hidden shadow-[0_28px_60px_-32px_rgba(7,28,44,0.45)]">
           <div className="p-7 sm:p-8 space-y-2">
             <p className="text-[12px] text-white/65">Total pagu pendapatan</p>
             <p className="text-[26px] sm:text-[32px] font-semibold tracking-[-0.025em] tabular-nums">

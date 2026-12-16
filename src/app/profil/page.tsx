@@ -190,7 +190,7 @@ export default function ProfilPage() {
   const isDarkChart = currentBg === "kantor" || currentBg === "blueprint";
 
   return (
-    <div className="bg-[#f5f5f7] text-[#0b0f19]">
+    <div className="bg-[#f2f4f0] text-[#081b2e]">
       <PageIntro
         eyebrow="Profil Pemerintahan"
         title="Kepemimpinan, balai pelayanan, dan aparatur desa."
@@ -198,7 +198,7 @@ export default function ProfilPage() {
       />
 
       {/* Sambutan Kepala Desa */}
-      <section className="bg-white border-b border-slate-900/[0.08]">
+      <section className="bg-gradient-to-b from-[#faf8f3] to-[#f4f1ea] border-b border-slate-900/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-5">
             <div className="rounded-[2rem] bg-[#f4f5f7] p-2 ring-1 ring-slate-900/[0.07] max-w-sm mx-auto lg:mx-0">
@@ -227,7 +227,7 @@ export default function ProfilPage() {
             </p>
             <h2 className="text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold tracking-[-0.03em] leading-[1.1] text-[#0b0f19]">
               <RevealLine>Membangun desa,</RevealLine>
-              <RevealLine delay={0.08} className="text-slate-500">
+              <RevealLine delay={0.08} className="text-emerald-800">
                 melayani warga dengan terbuka.
               </RevealLine>
             </h2>
@@ -267,7 +267,7 @@ export default function ProfilPage() {
       </section>
 
       {/* Balai Desa */}
-      <section id="balai-desa" className="scroll-mt-24 bg-[#f5f5f7] border-b border-slate-900/[0.08]">
+      <section id="balai-desa" className="scroll-mt-24 bg-[#eef3f1] border-b border-slate-900/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <RevealBlock className="lg:col-span-5 space-y-6">
             <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-slate-500">
@@ -330,6 +330,7 @@ export default function ProfilPage() {
                 alt="Kantor dan Balai Desa Kadugenep Petir Serang"
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="aspect-[16/10] rounded-[1.5rem]"
+                imgClassName="brightness-[1.09] contrast-[1.04] saturate-[1.08]"
               />
             </div>
           </div>

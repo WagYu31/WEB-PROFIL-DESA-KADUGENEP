@@ -55,7 +55,7 @@ export default function PotensiPage() {
       />
 
       {/* Signature Sentra Tas showcase */}
-      <section id="sentra-tas" className="scroll-mt-24 bg-[#0b0f19] text-white">
+      <section id="sentra-tas" className="scroll-mt-24 bg-gradient-to-br from-[#061826] via-[#092434] to-[#062321] text-white">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-6">
             <div className="rounded-[2rem] bg-white/[0.06] p-2 ring-1 ring-white/12">
@@ -83,7 +83,7 @@ export default function PotensiPage() {
             </p>
             <h2 className="text-[clamp(1.85rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] leading-[1.08] text-white">
               <RevealLine>Mengapa dijuluki</RevealLine>
-              <RevealLine delay={0.08} className="text-white/70">
+              <RevealLine delay={0.08} className="text-amber-200">
                 Desa Kecil Seribu Mesin?
               </RevealLine>
             </h2>

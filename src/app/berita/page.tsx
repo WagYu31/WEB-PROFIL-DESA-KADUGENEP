@@ -50,7 +50,7 @@ export default function BeritaPage() {
   const hasMore = visible.length < rest.length;
 
   return (
-    <div className="bg-[#f5f5f7] text-[#0b0f19] min-h-[70vh]">
+    <div className="bg-gradient-to-b from-[#edf2f6] to-[#f4f2ec] text-[#081b2e] min-h-[70vh]">
       <PageIntro
         eyebrow="Publikasi Resmi"
         title="Warta & berita Desa Kadugenep."
