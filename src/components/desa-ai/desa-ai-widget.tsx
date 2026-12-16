@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Sparkle,
+  ChatCircle,
   PaperPlaneTilt,
   X,
   ArrowsOut,
@@ -15,7 +16,6 @@ import {
   ArrowClockwise,
   CheckCircle,
   WarningCircle,
-  Robot,
   CaretDown,
   CaretUp,
   Buildings,
@@ -144,47 +144,47 @@ export function DesaAiWidget() {
       <div className="fixed bottom-5 right-5 z-50 flex items-center gap-3">
         {/* Helper Tooltip Badge */}
         {!isOpen && (
-          <motion.div
-            initial={{ opacity: 0, x: 10, scale: 0.9 }}
+          <motion.button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            initial={{ opacity: 0, x: 10, scale: 0.94 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ delay: 0.8 }}
-            className="hidden sm:flex items-center gap-2 bg-slate-900/95 backdrop-blur-md text-white text-xs font-medium py-2 px-3.5 rounded-full shadow-xl border border-emerald-500/30"
+            transition={{ delay: 0.6 }}
+            className="hidden sm:flex items-center gap-2 bg-[#071c2c]/95 hover:bg-[#0a2738] backdrop-blur-md text-white text-xs font-medium py-2 px-4 rounded-full shadow-[0_14px_32px_-12px_rgba(6,24,38,0.55)] ring-1 ring-white/15 cursor-pointer transition-colors"
           >
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-            <span className="text-slate-300 font-normal">Ada yang bisa dibantu?</span>
-            <span className="text-emerald-400 font-semibold tracking-wide">Tanya DESA AI</span>
-          </motion.div>
+            <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+            <span className="text-white/80 font-normal">Ada yang bisa dibantu?</span>
+            <span className="text-amber-200 font-semibold">Tanya DESA AI</span>
+          </motion.button>
         )}
 
         <motion.button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          aria-label="Buka DESA AI Asisten Pelayanan Desa"
-          className="relative group flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-emerald-800 via-emerald-600 to-teal-500 text-white shadow-2xl shadow-emerald-700/40 border border-emerald-300/30 cursor-pointer overflow-hidden transition-all duration-300"
+          aria-label={isOpen ? "Tutup DESA AI" : "Buka DESA AI Asisten Pelayanan Desa"}
+          className="relative group flex items-center justify-center w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-gradient-to-br from-[#071c2c] via-[#0a2f3a] to-emerald-800 text-white shadow-[0_18px_38px_-10px_rgba(6,24,38,0.6),inset_0_1px_0_rgba(255,255,255,0.22)] ring-1 ring-amber-200/30 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
         >
-          {/* Subtle Ambient Glow */}
-          <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-
           {isOpen ? (
-            <X size={26} weight="bold" className="text-white drop-shadow" />
+            <X size={22} weight="regular" className="text-white" />
           ) : (
-            <div className="relative flex items-center justify-center">
-              <Robot size={30} weight="duotone" className="text-white drop-shadow-md" />
+            <span className="relative inline-flex items-center justify-center">
+              <ChatCircle size={29} weight="fill" className="text-white" />
               <Sparkle
-                size={14}
+                size={13}
                 weight="fill"
-                className="absolute -top-1.5 -right-2 text-amber-300 animate-pulse"
+                className="absolute text-[#071c2c] translate-x-[0.5px] -translate-y-[0.5px]"
               />
-            </div>
+            </span>
           )}
 
-          {/* Pulse Indicator on closed button */}
+          {/* Clean single online indicator on outer corner */}
           {!isOpen && (
-            <span className="absolute top-2 right-2 flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-400 border-2 border-emerald-800" />
-            </span>
+            <span
+              aria-hidden="true"
+              className="absolute top-0.5 right-0.5 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-white"
+            />
           )}
         </motion.button>
       </div>
@@ -206,8 +206,13 @@ export function DesaAiWidget() {
             {/* Header */}
             <div className="relative bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white px-5 py-4 flex items-center justify-between border-b border-white/10 select-none">
               <div className="flex items-center gap-3">
-                <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-md border border-emerald-300/30">
-                  <Robot size={22} weight="fill" />
+                <div className="relative flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-emerald-700 to-teal-900 text-white ring-1 ring-amber-200/30">
+                  <ChatCircle size={22} weight="fill" className="text-white" />
+                  <Sparkle
+                    size={10}
+                    weight="fill"
+                    className="absolute text-[#071c2c] translate-x-[0.5px] -translate-y-[0.5px]"
+                  />
                   <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-slate-900 rounded-full" />
                 </div>
                 <div>
