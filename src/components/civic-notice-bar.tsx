@@ -33,21 +33,21 @@ const OFFICIAL_NOTICES: NoticeItem[] = [
     category: "APBDes 2026",
     title: "Realisasi APBDes Bidang Pembangunan capai 78.4% — Terbuka bagi seluruh warga.",
     actionLabel: "Cek APBDes",
-    actionHref: "#apbdes",
+    actionHref: "/apbdes",
   },
   {
     id: "notice-3",
     category: "Sentra Tas",
     title: "Fasilitasi legalitas NIB & kemitraan ritel bagi 340+ bengkel pengrajin tas Kadugenep.",
     actionLabel: "Potensi Sentra",
-    actionHref: "#sentra-tas",
+    actionHref: "/potensi#sentra-tas",
   },
   {
     id: "notice-4",
     category: "Kantor Desa",
     title: "Pelayanan tatap muka di Kantor Desa buka Senin–Jumat pukul 08:00 – 16:00 WIB.",
     actionLabel: "Info Balai",
-    actionHref: "#kontak",
+    actionHref: "/profil#balai-desa",
   },
 ];
 

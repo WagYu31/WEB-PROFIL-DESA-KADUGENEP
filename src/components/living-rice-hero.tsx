@@ -50,7 +50,7 @@ const HERO_METRICS = [
 const QUICK_LINKS = [
   { label: "SKU", href: "/layanan" },
   { label: "SKCK", href: "/layanan" },
-  { label: "APBDes 2026", href: "#apbdes" },
+  { label: "APBDes 2026", href: "/apbdes" },
 ];
 
 const VERTEX_SHADER = `
@@ -599,12 +599,12 @@ export function LivingRiceHero({
               </span>
             </Link>
 
-            <a
-              href="#potensi"
+            <Link
+              href="/potensi"
               className="inline-flex items-center gap-2 rounded-full bg-white/[0.11] hover:bg-white/[0.2] active:scale-[0.98] backdrop-blur-md text-white ring-1 ring-white/25 px-5 py-2.5 text-[13.5px] font-medium transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Potensi Sentra Mesin
-            </a>
+            </Link>
           </motion.div>
 
           <motion.div

@@ -25,6 +25,7 @@ import {
   Lightning,
 } from "@phosphor-icons/react";
 import { useVillageStore } from "@/lib/data-store";
+import { AgendaAspirasiSection } from "@/components/agenda-aspirasi-section";
 
 type ServiceId = "sku" | "skck" | "domisili" | "sktm" | "sktm_pbi" | "sktm_rsud";
 
@@ -1536,6 +1537,8 @@ export default function LayananPage() {
           </div>
         </div>
       </div>
+
+      <AgendaAspirasiSection />
     </div>
   );
 }

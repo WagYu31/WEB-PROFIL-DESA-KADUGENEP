@@ -44,9 +44,9 @@ const SOCIAL_LINKS = [
 
 const SERVICE_LINKS = [
   { label: "Permohonan Surat", href: "/layanan" },
-  { label: "Transparansi APBDes", href: "/#apbdes" },
-  { label: "Sentra Tas UMKM", href: "/#potensi" },
-  { label: "Warta Desa", href: "/#berita" },
+  { label: "Transparansi APBDes", href: "/apbdes" },
+  { label: "Sentra Tas UMKM", href: "/potensi" },
+  { label: "Warta Desa", href: "/berita" },
 ];
 
 const OFFICE_HOURS = [

@@ -77,7 +77,7 @@ function StackCardItem({
           scale: isReduced ? 1 : scale,
           top: `calc(${index * 16}px)`,
         }}
-        className="relative w-full max-w-4xl lg:max-w-5xl mx-auto rounded-2xl md:rounded-3xl bg-[#0b1727] text-white border border-slate-700/60 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5),0_0_0_1px_rgba(56,189,248,0.15)] overflow-hidden transition-all duration-300"
+        className="relative w-full max-w-4xl lg:max-w-5xl mx-auto rounded-2xl md:rounded-3xl bg-[#0b1727] text-white border border-slate-700/60 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5),0_0_0_1px_rgba(56,189,248,0.15)] overflow-hidden"
       >
         {/* Modern radial ambient glow */}
         <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-sky-500/15 blur-3xl pointer-events-none" />
@@ -514,7 +514,7 @@ export const SAMPLE_STACK_CARDS: StackCardData[] = [
     imageSrc: "/images/warga-komunitas.jpg",
     imageAlt: "Warga dan musyawarah Desa Kadugenep",
     ctaText: "Kirimkan Aspirasi / Usulan Warga",
-    ctaLink: "#aspirasi",
+    ctaLink: "/layanan#aspirasi",
     actionType: "link",
   },
 ];

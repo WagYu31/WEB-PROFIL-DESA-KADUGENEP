@@ -1366,7 +1366,7 @@ export default function AdminPage() {
 
                 <div className="flex items-center gap-2">
                   <Link
-                    href="/#profil"
+                    href="/profil"
                     target="_blank"
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-all"
                   >

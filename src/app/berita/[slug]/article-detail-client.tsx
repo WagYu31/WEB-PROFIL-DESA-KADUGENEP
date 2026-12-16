@@ -138,7 +138,7 @@ export default function ArticleDetailClient({
       <article className="py-10 md:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
         {/* Back button */}
         <Link
-          href="/#berita"
+          href="/berita"
           className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-emerald-800 transition-colors mb-6 group"
         >
           <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
@@ -447,7 +447,7 @@ export default function ArticleDetailClient({
               <span>Warta Lainnya dari Kadugenep</span>
             </h2>
             <Link
-              href="/#berita"
+              href="/berita"
               className="text-xs font-bold text-emerald-800 hover:text-emerald-700 flex items-center gap-1"
             >
               <span>Lihat Semua</span>
